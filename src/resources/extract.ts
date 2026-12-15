@@ -1,5 +1,10 @@
 import type { Bivia } from '../client.js';
-import type { ExtractParams, ExtractManyParams, ExtractDecision } from '../types.js';
+import type {
+  ExtractParams,
+  ExtractManyParams,
+  ExtractResult,
+  ExtractFieldsResult,
+} from '../types.js';
 
 /**
  * Extract exact field values from documents, with character offsets.
@@ -13,12 +18,12 @@ export class ExtractResource {
   }
 
   /** Extract a single field value from the document. */
-  async extract(params: ExtractParams): Promise<ExtractDecision> {
-    return this.client.post<ExtractDecision>('/extract', params);
+  async extract(params: ExtractParams): Promise<ExtractResult> {
+    return this.client.post<ExtractResult>('/extract', params);
   }
 
   /** Extract multiple field values from the document in one call. */
-  async extractMany(params: ExtractManyParams): Promise<ExtractDecision> {
-    return this.client.post<ExtractDecision>('/extract', params);
+  async extractMany(params: ExtractManyParams): Promise<ExtractFieldsResult> {
+    return this.client.post<ExtractFieldsResult>('/extract', params);
   }
 }

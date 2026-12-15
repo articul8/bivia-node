@@ -11,8 +11,8 @@ export class BatchResource {
     this.client = client;
   }
 
-  /** Send multiple typed questions in one request. Each is independently answered. */
+  /** Send multiple typed questions in one JSON request. Each is independently answered. */
   async create(params: BatchParams): Promise<BatchResponse> {
-    return this.client.post<BatchResponse>('/v1/systemone', params);
+    return this.client.post<BatchResponse>('/v1/systemone', params, { allowMultipart: false });
   }
 }

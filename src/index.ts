@@ -11,6 +11,8 @@ export {
   BatchResource,
   DataResource,
   ModelsResource,
+  AudioResource,
+  ServiceResource,
 } from './resources/index.js';
 
 // Error classes
@@ -20,6 +22,7 @@ export {
   AuthenticationError,
   PermissionDeniedError,
   NotFoundError,
+  PayloadTooLargeError,
   UnprocessableEntityError,
   RateLimitError,
   InternalServerError,
@@ -29,6 +32,7 @@ export {
 // All types
 export type {
   // Input types
+  FileInput,
   ImageRef,
   AudioRef,
   DocumentRef,
@@ -36,6 +40,7 @@ export type {
   VideoRef,
   Mode,
   DecisionFields,
+  AudioAttributeKind,
 
   // Request params
   BooleanParams,
@@ -48,6 +53,7 @@ export type {
   ExtractManyParams,
   GroundParams,
   VideoGroundParams,
+  AudioAttributeParams,
   DataDecisionParams,
   BatchQuestion,
   BatchParams,
@@ -64,16 +70,27 @@ export type {
   BooleanDecision,
   ChoiceDecision,
   DecideDecision,
+  DecideResult,
   CategoricalDecision,
   ScoreDecision,
   SetDecision,
   SpanDecision,
+  QuestionBatchResponse,
   ExtractValue,
+  ExtractResult,
+  ExtractFieldsResult,
   ExtractDecision,
   GroundRegion,
   GroundDecision,
   VideoHit,
   VideoGroundDecision,
+  AudioAttributeDecision,
+  InsightItem,
+  InsightsDecision,
+  LocalizationPoint,
+  LocalizationEvent,
+  LocalizationDecision,
+  DataDecision,
 
   // Batch response types
   BatchBooleanAnswer,
@@ -85,9 +102,11 @@ export type {
   BatchUsage,
   BatchResponse,
 
-  // Model types
+  // Model & service types
   Model,
   ModelList,
   ModalityCapability,
   Capabilities,
+  Health,
+  Readiness,
 } from './types.js';

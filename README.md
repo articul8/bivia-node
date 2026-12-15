@@ -91,6 +91,29 @@ console.log(result.value);
 // [{ start: 0, end: 78, text: "This agreement renews..." }]
 ```
 
+### File uploads (multipart)
+
+Pass a `file` (Buffer or file path) instead of `url` or `b64` — the SDK
+automatically uses `multipart/form-data`. No base64 encoding needed.
+The content type comes from `mime` if you set it, else from the file extension, else from the file's first bytes.
+
+```typescript
+import { readFileSync } from 'fs';
+
+// From a file path
+const result = await client.decisions.boolean({
+  question: 'Does this show damage?',
+  images: [{ file: 'photo.jpg' }],
+});
+
+// From a Buffer
+const buf = readFileSync('contract.pdf');
+const extracted = await client.extract.extract({
+  question: 'termination notice period',
+  documents: [{ file: buf }],
+});
+```
+
 ### Visual grounding
 
 ```typescript
@@ -167,6 +190,7 @@ const client = new Bivia({
   apiKey: 'your-api-key',           // default: process.env.A8_API_KEY
   baseURL: 'https://custom.api/v1', // default: https://api.articul8.ai/bivia
   timeout: 60_000,                  // default: 120000 (2 minutes)
+  maxRetries: 1,                    // retries on HTTP 503 (cold start); default: 0
 });
 ```
 
@@ -216,3 +240,7 @@ if (result.status === 'abstained') {
 
 - Node.js >= 18.0.0 (uses native `fetch`)
 - Zero runtime dependencies
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).
